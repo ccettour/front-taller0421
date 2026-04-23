@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { Component } from '@angular/core';
+import { NavbarComponent } from './components/navbar/navbar';
+import { ProductListComponent } from './components/product-list/product-list';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
-})
-export class App {
-  protected readonly title = signal('taller0421');
-}
+  standalone: true,
+  imports: [NavbarComponent, ProductListComponent],
+  template: `
+<app-navbar />
+<main class="container">
+<app-product-list />
+</main>
+`
+}) export class AppComponent { }
